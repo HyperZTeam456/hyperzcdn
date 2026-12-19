@@ -19,13 +19,26 @@ fetch(u).then(function(r){return r.text()}).then(function(t){set('c'+u,t);pre(t)
 for(var k in m)if(k!='cb'&amp;&amp;q(k))cdn(m[k]+q(k));
 var cb=q('cb');
 if(cb){var a=cb.split('@'),b=a[1]||'main',v=a[0].split('/');cdn(m.cb+v[0]+'/'+v[1]+'/raw/branch/'+b+'/'+v.slice(2).join('/'))}
-var h=q('h'),w32=function(a,v){a[1]=v&amp;255;a[2]=(v&gt;&gt;8)&amp;255;a[3]=(v&gt;&gt;16)&amp;255;a[4]=(v&gt;&gt;24)&amp;255},o=0,f=0,L=q('ws')?q('ws').split(','):['wss://wisp.mercurywork.shop/','wss://itcode.vip/api/'],S=['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun3.l.google.com:19302','stun:stun4.l.google.com:19302','stun:stun.cloudflare.com:3478'];
+var h=q('h'),w32=function(a,v){a[1]=v&amp;255;a[2]=(v&gt;&gt;8)&amp;255;a[3]=(v&gt;&gt;16)&amp;255;a[4]=(v&gt;&gt;24)&amp;255},o=0,i=0,L=q('ws')?q('ws').split(','):['wss://5txteodev.hfhdgsvdhsbsfjbfbfhdvd.links.gointospace.app/wisp/','wss://5update.9update.update.eeeehgvjf.links.gointospace.app/wisp/','wss://5www.www.update.qdpzewwwww.first.links.gointospace.app/wisp/',
+'wss://67.links.gointospace.app/wisp/','wss://93.links.gointospace.app/wisp/','wss://update.links.gointospace.app/wisp/','wss://www.links.gointospace.app/wisp/',
+'wss://ace.lrga.space/api/wisp/','wss://ace.lrga.space/wisp/','wss://admin.proxy.hydrovolter.com/api/wisp/','wss://admin.proxy.hydrovolter.com/scramjet/wisp/','wss://admin.proxy.hydrovolter.com/wisp/',
+'wss://anura.pro/api/wisp/','wss://anura.pro/wisp/','wss://bare-server.fly.dev/api/wisp/','wss://bare-server.fly.dev/wisp/','wss://beta.terbiumon.top/api/wisp/','wss://beta.terbiumon.top/wisp/',
+'wss://casadipizzagallowayohio.com/api/','wss://casadipizzagallowayohio.com/api/wisp/','wss://casadipizzagallowayohio.com/wisp/','wss://opal.crllect.dev/api/wisp/','wss://opal.crllect.dev/wisp/',
+'wss://terbiumon.top/api/wisp/','wss://terbiumon.top/wisp/','wss://ubg-site-wisp.onrender.com/api/wisp/','wss://ubg-site-wisp.onrender.com/wisp/','wss://vps-048449e5.vps.ovh.us/api/',
+'wss://vps-048449e5.vps.ovh.us/api/wisp/','wss://vps-048449e5.vps.ovh.us/wisp/','wss://wisp.freewisp.org/api/','wss://wisp.freewisp.org/api/wisp/','wss://wisp.freewisp.org/wisp/',
+'wss://wisp.terbiumon.top/wisp/','wss://wisp.webmc.fun/api/','wss://wisp.webmc.fun/api/wisp/','wss://wisp.webmc.fun/wisp/','wss://wisp.webmc.xyz/api/','wss://wisp.webmc.xyz/api/wisp/',
+'wss://wisp.webmc.xyz/wisp/','wss://wisp-asia.plutoniumnet.work/api/','wss://wisp-asia.plutoniumnet.work/api/wisp/','wss://wisp-asia.plutoniumnet.work/wisp/','wss://wisp-europe.plutoniumnet.work/api/',
+'wss://wisp-europe.plutoniumnet.work/api/wisp/','wss://wisp-europe.plutoniumnet.work/wisp/','wss://wisp.plutoniumnet.work/api/','wss://wisp.plutoniumnet.work/api/wisp/','wss://wisp.plutoniumnet.work/wisp/',
+'wss://eu-central.wisp.q13x.com/api/','wss://eu-central.wisp.q13x.com/api/wisp/','wss://eu-central.wisp.q13x.com/wisp/','wss://se-asia.wisp.q13x.com/api/','wss://se-asia.wisp.q13x.com/api/wisp/',
+'wss://se-asia.wisp.q13x.com/wisp/','wss://us-east.wisp.q13x.com/api/','wss://us-east.wisp.q13x.com/api/wisp/','wss://us-east.wisp.q13x.com/wisp/','wss://us-west.wisp.q13x.com/api/',
+'wss://us-west.wisp.q13x.com/api/wisp/','wss://us-west.wisp.q13x.com/wisp/'];
 function fb(){
-var p=new RTCPeerConnection({iceServers:[{urls:S}]}),t='';
+var p=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun3.l.google.com:19302','stun:stun4.l.google.com:19302','stun:stun.cloudflare.com:3478']}]}),t='';
 p.createDataChannel('x');
 p.onicecandidate=function(e){if(e.candidate)t+=e.candidate.candidate+'\n';else pre(t)};
 p.createOffer().then(function(d){p.setLocalDescription(d)});
 }
+function nx(){if(o)return;if(i&lt;L.length)go(new WebSocket(L[i++]));else fb()}
 function go(ws){var r='';
 ws.binaryType='arraybuffer';
 ws.onopen=function(){
@@ -33,15 +46,15 @@ var hb=new TextEncoder().encode(h),c=new Uint8Array(8+hb.length);
 c[0]=1;w32(c,1);c[5]=1;c[6]=80;c[7]=0;c.set(hb,8);ws.send(c);
 var req=new TextEncoder().encode('GET / HTTP/1.1\r\nHost: '+h+'\r\nConnection: close\r\n\r\n'),d=new Uint8Array(5+req.length);
 d[0]=2;w32(d,1);d.set(req,5);ws.send(d);
+};
 ws.onmessage=function(e){
 var b=new Uint8Array(e.data);
 if(b[0]==2)r+=new TextDecoder().decode(b.slice(5));
 if(b[0]==4&amp;&amp;!o++){ws.close();var t=r.split('\r\n\r\n')[1];set('c'+h,t);pre(t)}
 };
-};
-ws.onclose=ws.onerror=function(){if(++f==L.length&amp;&amp;!o)fb()};
+ws.onclose=ws.onerror=function(){if(!o)nx()};
 }
-if(h){var hc=get('c'+h);if(hc)pre(hc);else L.forEach(function(u){go(new WebSocket(u))})}else if(!n)document.write('cdn not specified');
+if(h){var hc=get('c'+h);if(hc)pre(hc);else nx()}else if(!n)document.write('cdn not specified');
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " />
   </foreignObject>
